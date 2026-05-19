@@ -1,0 +1,24 @@
+public class Ordenado {
+    //revisa si los numeros estan ordenados
+    public static boolean comparar(int[] numeros, int i){
+        
+    //Si ya llego al ultimo numero ,significa que todo estaba ordenado
+        if(i == numeros.length -1){
+            return true;
+        }
+        //si el numero actual es mayor al siguiente entonces ya no esta ordenado
+        if(numeros[i] > numeros[i + 1]){
+            return false;
+        }
+        //continua comparando con la siguiente posicion 
+        return comparar(numeros, i + 1);
+    }
+    public static void main(String[] args){
+
+        int[] numeros1 = {1,2,3,5,8};
+        int[] numeros2 = {1,4,2,8};
+
+        System.out.println("Numeros 1: " + comparar(numeros1,0));
+        System.out.println("Numeros 2: " + comparar(numeros2,0));
+    }
+}

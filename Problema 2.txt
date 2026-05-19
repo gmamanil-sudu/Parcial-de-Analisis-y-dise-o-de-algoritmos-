@@ -1,0 +1,48 @@
+public class Main {
+
+    // Funcion para encontrar el segundo numero mas grande
+    public static int segundomayor(int[] numeros, int inicio, int fin) {
+
+        //caso base, si solo hay dos elementos
+        if(fin - inicio == 1){
+
+            // Retorna el menor de los dos
+            if(numeros[inicio] > numeros[fin]){
+                return numeros[fin];
+            }else{
+                return numeros[inicio];
+            }
+        }
+        int mitad = (inicio + fin) / 2; 
+
+        // divide el arreglo en dos 
+        int izquierda = segundomayor(numeros, inicio, mitad);
+        int derecha = segundomayor(numeros, mitad + 1, fin);
+
+        // Busca el numero mas grande de todo el arreglo
+        int mayor = numeros[0];
+
+        for(int i = 1; i < numeros.length; i++){
+            if(numeros[i] > mayor){
+                mayor = numeros[i];
+            }
+        }
+        // Combina resultados
+        if(izquierda > derecha && izquierda != mayor){
+            return izquierda;
+        }else if(derecha != mayor){
+            return derecha;
+        }else{
+            return izquierda;
+        }
+    }
+
+    public static void main(String[] args) {
+
+        int[] numeros = {8,3,10,5,7};
+
+        System.out.println("Segundo numero mas grande es: "
+                + segundomayor(numeros,0,numeros.length - 1));
+    }
+}
+

@@ -1,0 +1,101 @@
+public class Main {
+
+    // Funcion principal que divide el arreglo
+    // y cuenta las inversiones
+    public static int contarInversiones(int[] arreglo, int izquierda, int derecha) {
+
+        int contador = 0;
+
+        // Caso base:
+        // si solo queda un elemento ya no se puede dividir
+        if(izquierda < derecha){
+
+            // Obtiene el medio del arreglo
+            int medio = (izquierda + derecha) / 2;
+
+            // Divide lado izquierdo
+            contador += contarInversiones(arreglo, izquierda, medio);
+
+            // Divide lado derecho
+            contador += contarInversiones(arreglo, medio + 1, derecha);
+
+            // Aqui se unen las dos mitades
+            // y tambien se cuentan las inversiones
+            contador += combinar(arreglo, izquierda, medio, derecha);
+        }
+
+        return contador;
+    }
+
+    // Funcion que combina las dos mitades ordenadas
+    public static int combinar(int[] arreglo, int izquierda, int medio, int derecha){
+
+        int contador = 0;
+
+        int tamañoIzquierda = medio - izquierda + 1;
+        int tamañoDerecha = derecha - medio;
+
+        // Arreglos temporales
+        int[] parteIzquierda = new int[tamañoIzquierda];
+        int[] parteDerecha = new int[tamañoDerecha];
+
+        // Copia los datos al arreglo izquierdo
+        for(int i = 0; i < tamañoIzquierda; i++){
+            parteIzquierda[i] = arreglo[izquierda + i];
+        }
+
+        // Copia los datos al arreglo derecho
+        for(int j = 0; j < tamañoDerecha; j++){
+            parteDerecha[j] = arreglo[medio + 1 + j];
+        }
+
+        int i = 0;
+        int j = 0;
+        int k = izquierda;
+
+        // Aqui se comparan ambas mitades
+        while(i < tamañoIzquierda && j < tamañoDerecha){
+
+            if(parteIzquierda[i] <= parteDerecha[j]){
+
+                arreglo[k] = parteIzquierda[i];
+                i++;
+
+            }else{
+
+                arreglo[k] = parteDerecha[j];
+                j++;
+
+                // Si un numero de la izquierda es mayor,
+                // entonces existe una inversion
+                contador += (tamañoIzquierda - i);
+            }
+
+            k++;
+        }
+
+        // Copia los elementos restantes de la izquierda
+        while(i < tamañoIzquierda){
+            arreglo[k] = parteIzquierda[i];
+            i++;
+            k++;
+        }
+
+        // Copia los elementos restantes de la derecha
+        while(j < tamañoDerecha){
+            arreglo[k] = parteDerecha[j];
+            j++;
+            k++;
+        }
+
+        return contador;
+    }
+
+    public static void main(String[] args) {
+
+        int[] arreglo = {3,1,2};
+
+        System.out.println("Total de inversiones: "
+                + contarInversiones(arreglo,0,arreglo.length - 1));
+    }
+}
